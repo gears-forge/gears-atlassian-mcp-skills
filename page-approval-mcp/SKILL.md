@@ -27,8 +27,8 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 ## Standard Operating Procedures (SOPs)
 
 ### 1. Daily Personal Sign-Off Triage
-1. Call `list-my-pending-approvals` to retrieve all Confluence pages currently waiting on the authenticated user's decision.
-2. Sort items by overdue status and earliest due date first.
+1. Call `list-my-pending-approvals` to retrieve all Confluence pages currently waiting on the authenticated user's decision, including pages waiting on an approver who delegated to the user (these carry `onBehalfOf`; `ownVotePending` is true when the user also has their own vote on that page).
+2. Sort items by overdue status and earliest due date first. Keep "On behalf of" items labelled as such so the user knows whose vote they would record.
 3. For any urgent or overdue page, call `get-page-approval` and `get-approval-comments` (passing the page ID/URL/title explicitly) so the user can review the policy (`ALL`, `ANY`, `QUORUM`), fellow approvers' decisions, and prior review notes before opening the page to sign off.
 
 ### 2. Space Governance & SLA Bottleneck Review (Admins)
@@ -37,4 +37,4 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 
 ### 3. Audit Trail & Rejection Post-Mortem
 1. Given a Confluence page ID, URL, or title, call `get-page-approval` and `get-approval-comments`.
-2. Summarize the approval rule, requester, timestamps (already formatted in the caller's time zone), and quote each approver's decision comment verbatim without inventing links or status codes.
+2. Summarize the approval rule, requester, timestamps (already formatted in the caller's time zone), and quote each approver's decision comment verbatim without inventing links or status codes. A history entry with `onBehalfOf` was recorded by a delegate: name both the delegate and the approver it was for.

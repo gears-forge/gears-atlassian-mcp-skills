@@ -34,7 +34,7 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
    - **`DESIGN_HANDOFF_SPEC_DRIFT` (`warning` / `info`)**: Summary or description diverged from linked Figma / external design specifications marked `READY_FOR_DEVELOPMENT`.
 
 ### 2. Pre-Release Baseline Drift Sign-Off
-1. Call `compare-issue-with-baseline(issueKey)` (optionally passing `snapshotName` when verifying against a named milestone such as `"Sprint 18 Release Baseline"`).
+1. Call `compare-issue-with-baseline(issueKey)` (optionally passing `snapshotName` when verifying against a named milestone such as `"Sprint 18 Release Baseline"`). Scrum sprints get a baseline automatically when they start, named `"Sprint start: <sprint name> (#<id>)"`; use it to answer "what changed since we committed?".
 2. Interpret `outcome` accurately:
    - `"compared"`: report the summary verdict and list every entry in `differences` (`field`, `baseline`, `current`). Flag changes to `Summary`, `Description`, `Story Points`, `Assignee`, `Priority`, or `Due date`.
    - `"not-found"`: present the returned `availableSnapshots` list (`name`, `kind`, `created`) and ask the user which named baseline to compare against.

@@ -29,6 +29,7 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 1. Call `check-issue-deliverable-readiness(issueKey)` with an explicit Jira issue key (e.g., `"CAR-12"`).
 2. State the release verdict clearly: an issue is ready to ship **only** when `isReadyToShip === true` (every attachment is `approved`).
 3. Group non-approved files by status (`changes_requested`, `pending`, `not_requested`), quote each `reviewerComment` verbatim, and include the returned `nextStep` and `reviewRules` (including whether independent review prevents the submitter from self-approving).
+4. When the issue is ready, point the user to **Sign-off package** in the issue panel for the gate record: a ZIP with only the approved latest revisions plus `signoff-manifest.csv` and `signoff-summary.txt`. The MCP tools report status only; they do not build the package.
 
 ### 2. Project-Wide Milestone Readiness Sweep
 1. Call `scan-project-pending-deliverables(projectKey)` with an explicit Jira project key (e.g., `"CAR"`).

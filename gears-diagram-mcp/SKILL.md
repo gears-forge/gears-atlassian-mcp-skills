@@ -15,6 +15,7 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears Draw** and enable external MCP exposure for:
    - `gears-search-diagrams`
    - `gears-read-diagrams`
+   - `gears-check-diagram-sql` (Codegeist 2026 Judge Edition; the commercial app adds it in its next release)
 3. Connect your MCP client to:
    - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
    - Codegeist 2026 Judge Edition endpoint: `https://mcp.atlassian.com/forge/9a9b5ba3-89c8-4923-b7da-ad5d931773b3`
@@ -46,7 +47,13 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 3. When generating **test cases**: produce one happy-path test per end-to-end path and one edge-case test per decision branch (`rhombus` / labeled outgoing edges), citing the exact node labels.
 4. When scaffolding **code or API contracts**: map containers/swimlanes to modules or services, nodes to handlers/stores, and labeled edges to typed request/event interfaces.
 
-### 3. Dependency Blast-Radius Discovery Across Confluence
+### 3. Schema Drift Check Before Changing Data Code
+1. Locate the ER diagram page (`gears-search-diagrams` with a table or service name if the `pageId` is unknown).
+2. Call `gears-check-diagram-sql(sql: "<CREATE TABLE statements>", pageId: "<id>")` with the current migration or schema file. Pass `macroId` to check a single diagram.
+3. Report the `summary` first, then for each table that is not `same`: tables only in the code or only in the diagram, then column differences (name, diagram definition, code definition). Foreign keys are compared only when `summary.foreignKeysCompared` is true. Never invent differences that are not in the result.
+4. If the diagram is out of date, tell the user they can fix it in the editor: **AI Diagram Assistant → Code Import (0 pt) → Compare SQL with Diagram (0 pt) → Redraw the diagram from this SQL**. Do not edit the page yourself; the tool is read-only.
+
+### 4. Dependency Blast-Radius Discovery Across Confluence
 1. Call `gears-search-diagrams(query: "<component or datastore>", spaceKey: "<optional>")` (for example `"Kafka"`, `"Redis"`, `"Auth Service"`).
 2. Present matching pages with links and `matchingLabels`. If zero results return, remind the user that only diagrams saved after content indexing was enabled are indexed.
 3. For each critical hit, call `gears-read-diagrams(pageId)` to list upstream callers and downstream dependencies of that component.

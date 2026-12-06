@@ -29,6 +29,7 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 ### 1. Daily / Weekly Confluence Posture Check
 1. Call `get-security-insights-summary` first.
 2. If `outcome` is `"not-indexed"`, instruct the administrator to open **Apps → Space Permission Audit for Confluence** and select **Refresh index** before proceeding.
+2b. If the result includes `driftAlerts`, lead with them: they are new risks found by a scan since the certified baseline. Report each alert's scan time, categories and spaces, and whether it has been reviewed (and by whom). Do not mark alerts as reviewed; that happens in the app (**Mark as reviewed** or re-certifying the baseline).
 3. Group findings by severity:
    - **Critical:** `no_admin` (spaces with no indexed administrator grant) and `over_granted` (site-wide groups or access classes holding space `administer` or `export` rights).
    - **Warning:** `stale_grant` (deactivated/former users retaining grants) and `empty_group` (grants assigned to 0-member groups).
