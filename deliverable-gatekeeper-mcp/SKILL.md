@@ -5,11 +5,11 @@ description: Audit Jira engineering deliverable review statuses and scan project
 
 # Deliverable Gatekeeper MCP Skill
 
-Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude Desktop, Cursor, Codex, or custom Rovo Studio agents) to the **Deliverable Gatekeeper MCP** server (`deliverable-mcp`) provided by **Attachment Manager & Folders for Jira**.
+Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude Desktop, Cursor, Codex, or custom Rovo Studio agents) to the **Deliverable Gatekeeper MCP** server (`deliverable-mcp`) provided by **Attachment Approvals, Folders & Bulk Download for Jira**.
 
 ## Connection Setup
 
-1. Install **Attachment Manager & Folders for Jira** (`v2.2.0+` or the Codegeist Judge Edition) on your Jira Cloud site and ensure **Atlassian Rovo** is enabled.
+1. Install **Attachment Approvals, Folders & Bulk Download for Jira** (`v2.2.0+` or the Codegeist Judge Edition) on your Jira Cloud site and ensure **Atlassian Rovo** is enabled.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Jira, selects **Allow access**, and runs one prompt with **Deliverable Quality Gatekeeper** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 
 2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open the app and enable external MCP exposure for:
