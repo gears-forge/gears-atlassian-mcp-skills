@@ -3,16 +3,18 @@ name: page-approval-mcp
 description: Query Confluence page approval statuses, review decision comments, list personal pending sign-offs, and inspect space-level approval bottlenecks via Atlassian Rovo MCP.
 ---
 
-# Gears Content Approval MCP Skill
+# Gears Approval MCP Skill
 
 Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude Desktop, Cursor, Codex, or custom Rovo Studio agents) to the **Page Approval MCP** server (`approval-workflow-mcp`).
 
 ## Connection Setup
 
-1. Install **Gears Content Approval** on your Confluence Cloud site and ensure **Atlassian Rovo** is enabled.
+Competition installation: **Gears Approval for Confluence Codegeist**. Commercial app: **Gears Approval for Confluence**. Choose the endpoint for the installed app. The current free release does not expose Page Approval MCP.
+
+1. Install **Gears Approval for Confluence Codegeist** on your Confluence Cloud site and ensure **Atlassian Rovo** is enabled.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Confluence, selects **Allow access**, and runs one prompt with **Approval Assistant** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 
-2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears Content Approval** and enable external MCP exposure for its four read-only tools:
+2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears Approval for Confluence Codegeist** and enable external MCP exposure for its four read-only tools:
    - `get-page-approval`
    - `get-approval-comments`
    - `list-my-pending-approvals`

@@ -9,6 +9,8 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 
 ## Connection Setup
 
+Competition installation: **Attachment Approvals, Folders & Bulk Download Jira Codegeist**. Commercial app: **Attachment Approvals, Folders & Bulk Download for Jira**. Choose the endpoint for the installed app. Check the available tools in the installed release.
+
 1. Install **Attachment Approvals, Folders & Bulk Download for Jira** (`v2.2.0+` or the Codegeist Judge Edition) on your Jira Cloud site and ensure **Atlassian Rovo** is enabled.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Jira, selects **Allow access**, and runs one prompt with **Deliverable Quality Gatekeeper** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 

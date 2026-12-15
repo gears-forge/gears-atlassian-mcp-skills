@@ -9,10 +9,12 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 
 ## Connection Setup
 
-1. Install **Field History for Jira (Judge Edition)** on your Jira Cloud site and ensure **Atlassian Rovo** is enabled.
+Competition installation: **Gears field history for Jira Codegeist**. Commercial app: **Gears field history for Jira**. Choose the endpoint for the installed app. Check the available tools in the installed release.
+
+1. Install **Gears field history for Jira Codegeist** on your Jira Cloud site and ensure **Atlassian Rovo** is enabled.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Jira, selects **Allow access**, and runs one prompt with **Release Baseline Copilot** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 
-2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Field History** and enable external MCP exposure for:
+2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears field history for Jira Codegeist** and enable external MCP exposure for:
    - `analyze-issue-field-churn`
    - `compare-issue-with-baseline`
    - `inspect-issue-graph-impact`

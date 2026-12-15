@@ -9,6 +9,8 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 
 ## Connection Setup
 
+Competition installation: **Gears Draw for Confluence Codegeist**. Commercial app: **Gears Draw for Confluence**. Choose the endpoint for the installed app. Check the available tools in the installed release.
+
 1. Ensure the **Gears Draw for Confluence** app is installed on your Confluence Cloud site and **Atlassian Rovo** is enabled.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Confluence, selects **Allow access**, and runs one prompt with **Gears Diagram Assistant** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 

@@ -9,6 +9,8 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 
 ## Connection Setup
 
+Competition installation: **Space Permission Audit for Confluence Codegeist**. Commercial app: **Space Permission Audit for Confluence**. Choose the endpoint for the installed app. Check the available tools in the installed release.
+
 1. A Confluence/site administrator installs **Space Permission Audit for Confluence**, opens it from **Apps**, and selects **Refresh index**. Wait for the index to finish and check its coverage.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Confluence, selects **Allow access**, and runs one prompt with **Permission Audit Copilot** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 
