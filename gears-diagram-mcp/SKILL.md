@@ -11,16 +11,16 @@ Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude 
 
 Competition installation: **Gears Draw for Confluence Codegeist**. Commercial app: **Gears Draw for Confluence**. Choose the endpoint for the installed app. Check the available tools in the installed release.
 
-1. Ensure the **Gears Draw for Confluence** app is installed on your Confluence Cloud site and **Atlassian Rovo** is enabled.
+1. Ensure **Gears Draw for Confluence Codegeist** is installed on your Confluence Cloud site and **Atlassian Rovo** is enabled.
 > **Consent first:** Before calling tools from an external client, the same user opens the app once in Confluence, selects **Allow access**, and runs one prompt with **Gears Diagram Assistant** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 
-2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears Draw** and enable external MCP exposure for:
+2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears Draw for Confluence Codegeist**. If both editions appear, choose the entry ending in **Codegeist**. In Studio, check for **Check ER diagram against SQL** alongside **Read Gears diagrams** and **Search Gears diagrams**. Enable external MCP access for the following tools in Connected apps:
    - `gears-search-diagrams`
    - `gears-read-diagrams`
    - `gears-check-diagram-sql` (Codegeist 2026 Judge Edition; the commercial app adds it in its next release)
-3. Connect your MCP client to:
-   - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
+3. Connect your MCP client to the endpoint for your installation.
    - Codegeist 2026 Judge Edition endpoint: `https://mcp.atlassian.com/forge/9a9b5ba3-89c8-4923-b7da-ad5d931773b3`
+   - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
 
 > **Permission Boundary:** Every tool call executes `asUser` using your OAuth 2.1 identity. You will never read pages or diagrams you do not have permission to view in Confluence.
 
