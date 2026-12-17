@@ -19,7 +19,7 @@ Competition installation: **Cland Diagrams for Confluence**. Commercial app: **G
    - `gears-read-diagrams`
    - `gears-check-diagram-sql` (Codegeist 2026 Judge Edition; the commercial app adds it in its next release)
 3. Connect your MCP client to the endpoint for your installation.
-   - Codegeist 2026 Judge Edition endpoint (verify after deployment): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
+   - Codegeist 2026 Judge Edition 2.0.0 endpoint (requires site enablement and successful OAuth consent): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
    - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
 
 > **Permission Boundary:** Every tool call executes `asUser` using your OAuth 2.1 identity. You will never read pages or diagrams you do not have permission to view in Confluence.
