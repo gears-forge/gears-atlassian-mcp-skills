@@ -1,25 +1,25 @@
 ---
 name: gears-diagram-mcp
-description: Search, inspect, lint, and turn Confluence architecture diagrams and flowcharts (Gears Draw) into code, API contracts, or test cases via Atlassian Rovo MCP.
+description: Search, inspect, lint, and turn Confluence architecture diagrams and flowcharts (Cland Diagrams) into code, API contracts, or test cases via Atlassian Rovo MCP.
 ---
 
-# Gears Diagram MCP Skill
+# Cland Diagram MCP Skill
 
-Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude Desktop, Cursor, Codex, or custom Rovo Studio agents) to the **Gears Diagram MCP** server (`gears-diagram-mcp`).
+Use this skill when connecting an MCP-compatible AI client (Claude Code, Claude Desktop, Cursor, Codex, or custom Rovo Studio agents) to the **Cland Diagram MCP** server (`gears-diagram-mcp`).
 
 ## Connection Setup
 
-Competition installation: **Gears Draw for Confluence Codegeist**. Commercial app: **Gears Draw for Confluence**. Choose the endpoint for the installed app. Check the available tools in the installed release.
+Competition installation: **Cland Diagrams for Confluence**. Commercial app: **Gears Draw for Confluence**. Choose the endpoint for the installed app. Check the available tools in the installed release.
 
-1. Ensure **Gears Draw for Confluence Codegeist** is installed on your Confluence Cloud site and **Atlassian Rovo** is enabled.
-> **Consent first:** Before calling tools from an external client, the same user opens the app once in Confluence, selects **Allow access**, and runs one prompt with **Gears Diagram Assistant** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
+1. Ensure **Cland Diagrams for Confluence** is installed on your Confluence Cloud site and **Atlassian Rovo** is enabled.
+> **Consent first:** Before calling tools from an external client, the same user opens the app once in Confluence, selects **Allow access**, and runs one prompt with **Cland Diagram Assistant** in Rovo Chat. Forge needs this app consent entry for remote `asUser()` calls; without it, tool calls can fail.
 
-2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Gears Draw for Confluence Codegeist**. If both editions appear, choose the entry ending in **Codegeist**. In Studio, check for **Check ER diagram against SQL** alongside **Read Gears diagrams** and **Search Gears diagrams**. Enable external MCP access for the following tools in Connected apps:
+2. In **Atlassian Administration → Apps → Sites → [Your Site] → Connected apps**, open **Cland Diagrams for Confluence**. In Studio, check for **Check ER diagram against SQL** alongside **Read Cland diagrams** and **Search Cland diagrams**. Enable external MCP access for the following tools in Connected apps:
    - `gears-search-diagrams`
    - `gears-read-diagrams`
    - `gears-check-diagram-sql` (Codegeist 2026 Judge Edition; the commercial app adds it in its next release)
 3. Connect your MCP client to the endpoint for your installation.
-   - Codegeist 2026 Judge Edition endpoint: `https://mcp.atlassian.com/forge/9a9b5ba3-89c8-4923-b7da-ad5d931773b3`
+   - Codegeist 2026 Judge Edition endpoint (verify after deployment): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
    - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
 
 > **Permission Boundary:** Every tool call executes `asUser` using your OAuth 2.1 identity. You will never read pages or diagrams you do not have permission to view in Confluence.
