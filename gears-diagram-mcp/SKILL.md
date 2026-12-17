@@ -19,7 +19,7 @@ Competition installation: **Cland Diagrams for Confluence**. Commercial app: **G
    - `gears-read-diagrams`
    - `gears-check-diagram-sql` (Codegeist 2026 Judge Edition; the commercial app adds it in its next release)
 3. Connect your MCP client to the endpoint for your installation.
-   - Codegeist 2026 Judge Edition 2.8.0 endpoint (requires site enablement and successful OAuth consent): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
+   - Codegeist 2026 Judge Edition 2.9.0 endpoint (requires site enablement and successful OAuth consent): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
    - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
 
 4. If the expected site appears but Accept is disabled, use the profile menu on the Atlassian consent screen, choose Switch account and reselect the authorized account. Verify the app, site and requested access again. Stop if the permissions exceed your authorization. After a temporary test, revoke the test client in Connected apps and restore the original site setting.
