@@ -19,7 +19,7 @@ Competition installation: **Cland Diagrams for Confluence**. Commercial app: **G
    - `gears-read-diagrams`
    - `gears-check-diagram-sql` (Codegeist 2026 Judge Edition; the commercial app adds it in its next release)
 3. Connect your MCP client to the endpoint for your installation.
-   - Codegeist 2026 Judge Edition 2.0.0 endpoint (requires site enablement and successful OAuth consent): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
+   - Codegeist 2026 Judge Edition 2.8.0 endpoint (requires site enablement and successful OAuth consent): `https://mcp.atlassian.com/forge/8bf2e6df-4794-4dcd-9485-bf52c5f7b9d8`
    - Commercial app endpoint: `https://mcp.atlassian.com/forge/6e422ada-f9e0-4586-8df0-dcab43785836`
 
 4. If the expected site appears but Accept is disabled, use the profile menu on the Atlassian consent screen, choose Switch account and reselect the authorized account. Verify the app, site and requested access again. Stop if the permissions exceed your authorization. After a temporary test, revoke the test client in Connected apps and restore the original site setting.
@@ -55,9 +55,9 @@ Competition installation: **Cland Diagrams for Confluence**. Commercial app: **G
 1. Locate the ER diagram page (`gears-search-diagrams` with a table or service name if the `pageId` is unknown).
 2. Call `gears-check-diagram-sql(sql: "<CREATE TABLE statements>", pageId: "<id>")` with the current migration or schema file. Pass `macroId` to check a single diagram.
 3. Report the `summary` first, then for each table that is not `same`: tables only in the code or only in the diagram, then column differences (name, diagram definition, code definition). Foreign keys are compared only when `summary.foreignKeysCompared` is true. Never invent differences that are not in the result.
-4. If the diagram is out of date, tell the user they can fix it in the editor: **AI Diagram Assistant → Code Import (0 pt) → Compare SQL with Diagram (0 pt) → Redraw the diagram from this SQL**. Do not edit the page yourself; the tool is read-only.
+4. If the diagram is out of date, tell the user they can fix it in the editor: **Cland Diagrams → Code Import (0 pt) → Compare SQL with Diagram (0 pt) → Redraw the diagram from this SQL**. Do not edit the page yourself; the tool is read-only.
 
 ### 4. Dependency Blast-Radius Discovery Across Confluence
 1. Call `gears-search-diagrams(query: "<component or datastore>", spaceKey: "<optional>")` (for example `"Kafka"`, `"Redis"`, `"Auth Service"`).
 2. Present matching pages with links and `matchingLabels`. If zero results return, remind the user that only diagrams saved after content indexing was enabled are indexed.
-3. For each critical hit, call `gears-read-diagrams(pageId)` to list upstream callers and downstream dependencies of that component.
+3. For each critical hit, call `gears-read-diagrams(pageId)` to list upstream callers and downstream dependencies of that component. For ER diagrams report **References** for outgoing foreign keys and **Referenced by** for incoming foreign keys. Count tables and columns separately when identifiable. The saved graph shares structural checks with the editor. Distinguish unlabeled edges and your own interpretation from structural findings.
