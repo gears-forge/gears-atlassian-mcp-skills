@@ -1,6 +1,6 @@
 # Gears Atlassian MCP Skills
 
-Open-source `SKILL.md` playbooks for connecting third-party AI coding and governance agents (Claude Code, Codex, Cursor, Claude Desktop, and Rovo Studio) to the five **Gears Forge** Atlassian Rovo MCP servers built for **Codegeist 2026**.
+Open-source `SKILL.md` playbooks for connecting third-party AI coding and governance agents (Claude Code, Codex, Cursor, Claude Desktop, and Rovo Studio) to the six **Gears Forge** Atlassian Rovo MCP servers built for **Codegeist 2026**.
 
 ## Included Skills
 
@@ -11,6 +11,7 @@ Open-source `SKILL.md` playbooks for connecting third-party AI coding and govern
 | `page-approval-mcp` | Confluence | `approval-workflow-mcp` | [`page-approval-mcp/SKILL.md`](./page-approval-mcp/SKILL.md) |
 | `deliverable-gatekeeper-mcp` | Jira | `deliverable-mcp` | [`deliverable-gatekeeper-mcp/SKILL.md`](./deliverable-gatekeeper-mcp/SKILL.md) |
 | `field-history-mcp` | Jira | `field-history-mcp` | [`field-history-mcp/SKILL.md`](./field-history-mcp/SKILL.md) |
+| `cland-latex-mcp` | Confluence | `cland-latex-tools` | [`cland-latex-mcp/SKILL.md`](./cland-latex-mcp/SKILL.md) |
 
 ## Prerequisites (Atlassian Cloud + Forge `rovo:mcp`)
 
